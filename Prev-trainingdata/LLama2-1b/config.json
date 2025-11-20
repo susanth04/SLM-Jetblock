@@ -1,0 +1,85 @@
+{
+  "project": "JetBlock-LLaMA Legal QA",
+  "version": "1.0.0",
+  "description": "Fine-tuned LLaMA 2 (1B) with JetBlock for clustered LexFact dataset",
+  
+  "model": {
+    "base_model": "meta-llama/Llama-2-1b-hf",
+    "architecture": "JetBlock-Enhanced Transformer",
+    "num_parameters": "1B+",
+    "jetblock_layers": [2, 4, 6, 8, 10, 12, 14, 16]
+  },
+  
+  "dataset": {
+    "name": "LexFact",
+    "path": "C:\\Users\\susan\\Downloads\\output_clusters\\clustered_data.jsonl",
+    "num_clusters": 8,
+    "total_examples": 8921,
+    "format": "Question: {question}\\nAnswer: {object_label}"
+  },
+  
+  "training": {
+    "learning_rate": 5e-5,
+    "num_epochs": 3,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 32,
+    "warmup_steps": 100,
+    "max_sequence_length": 128,
+    "fp16": true,
+    "device_map": "auto",
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0
+  },
+  
+  "jetblock": {
+    "linear_attention": {
+      "num_heads": 8,
+      "dropout": 0.1,
+      "feature_map": "elu+1"
+    },
+    "dynamic_convolution": {
+      "kernel_size": 3,
+      "num_heads": 8,
+      "dropout": 0.1
+    },
+    "fusion": {
+      "strategy": "gated",
+      "initial_weight": 0.5
+    }
+  },
+  
+  "paths": {
+    "base_dir": "C:\\Users\\susan\\OneDrive\\Desktop\\SLM\\LLama2-1b",
+    "data_dir": "C:\\Users\\susan\\Downloads\\output_clusters",
+    "output_dir": "C:\\Users\\susan\\OneDrive\\Desktop\\SLM\\LLama2-1b\\models\\jetblock_llama",
+    "logs_dir": "C:\\Users\\susan\\OneDrive\\Desktop\\SLM\\LLama2-1b\\logs"
+  },
+  
+  "clusters": {
+    "0": "UK & Commonwealth Acts",
+    "1": "European Union Regulations",
+    "2": "International Treaties",
+    "3": "US Federal Legislation",
+    "4": "US State Laws",
+    "5": "Asian Pacific Acts",
+    "6": "Multi-jurisdictional",
+    "7": "Specialized Legal Domains"
+  },
+  
+  "inference": {
+    "max_new_tokens": 50,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.1,
+    "do_sample": true
+  },
+  
+  "evaluation": {
+    "metrics": ["loss", "perplexity", "accuracy"],
+    "batch_size": 4,
+    "save_predictions": true
+  }
+}

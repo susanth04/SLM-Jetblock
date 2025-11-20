@@ -1,0 +1,61 @@
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+*.venv
+
+# Model files and checkpoints
+models/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.h5
+*.pb
+*.onnx
+
+# Large data files
+*.jsonl
+*.json.gz
+*.csv.gz
+*.parquet
+*.arrow
+
+# Dataset caches
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Output and logs
+output/
+logs/
+wandb/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Large files (over 100MB typically)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
